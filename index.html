@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdul Rehman | Web Developer</title>
+
+  <!-- Fonts: Inter for text, Poppins for headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Color palette: change these to restyle the whole page */
+    :root {
+      --primary: #2563eb;     /* blue */
+      --primary-dark: #1e40af;
+      --navy: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --border: #e2e8f0;
+    }
+
+    body { font-family: "Inter", sans-serif; color: var(--text); background: #fff; line-height: 1.7; }
+    h1, h2, h3, h4, h5, .navbar-brand { font-family: "Poppins", sans-serif; color: var(--navy); }
+
+    /* NAVBAR */
+    .navbar { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .navbar-brand { font-weight: 700; font-size: 1.3rem; }
+    .navbar-brand span { color: var(--primary); }
+    .nav-link { color: var(--muted) !important; font-weight: 500; margin-left: 12px; }
+    .nav-link:hover { color: var(--primary) !important; }
+
+    /* HERO */
+    #hero { padding: 150px 0 90px; background: var(--bg); }
+    .eyebrow { color: var(--primary); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; }
+    #hero h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin: 10px 0 18px; }
+    #hero h1 span { color: var(--primary); }
+    #hero p.lead { color: var(--muted); max-width: 520px; }
+    .btn-primary-custom { background: var(--primary); color: #fff; padding: 12px 28px; border-radius: 8px; font-weight: 600; border: none; }
+    .btn-primary-custom:hover { background: var(--primary-dark); color: #fff; }
+    .btn-outline-custom { border: 2px solid var(--navy); color: var(--navy); padding: 10px 26px; border-radius: 8px; font-weight: 600; }
+    .btn-outline-custom:hover { background: var(--navy); color: #fff; }
+
+    /* Profile circle with initials (replace with a real photo if you want) */
+    .avatar { width: 260px; height: 260px; border-radius: 50%; margin: 0 auto; background: linear-gradient(135deg, var(--primary), #7c3aed); color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Poppins", sans-serif; font-size: 5rem; font-weight: 700; box-shadow: 0 15px 40px rgba(37,99,235,.3); }
+
+    /* Shared section styling */
+    section { padding: 85px 0; }
+    .section-label { color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; }
+    .section-title { font-weight: 700; font-size: 2.2rem; margin-bottom: 35px; }
+
+    /* ABOUT */
+    .info-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 22px; text-align: center; }
+    .info-box h3 { color: var(--primary); font-weight: 800; margin: 0; }
+    .info-box p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .skill-row { display: flex; justify-content: space-between; font-weight: 500; font-size: 0.95rem; }
+    .progress { height: 8px; background: var(--border); border-radius: 8px; margin-bottom: 16px; }
+    .progress-bar { background: var(--primary); border-radius: 8px; }
+
+    /* PROJECTS */
+    #projects { background: var(--bg); }
+    .project-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; height: 100%; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
+    /* Colored banner at the top of each card (you can swap it for a screenshot) */
+    .project-img { height: 150px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.3rem; }
+    .project-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .project-img { padding: 0; overflow: hidden; }
+    .img1 { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+    .img2 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .img3 { background: linear-gradient(135deg, #0891b2, #22d3ee); }
+    .project-body { padding: 22px; }
+    .project-body h5 { font-weight: 700; }
+    .project-body p { color: var(--muted); font-size: 0.95rem; }
+    .tag { display: inline-block; background: #eff6ff; color: var(--primary); border-radius: 6px; padding: 3px 10px; font-size: 0.8rem; font-weight: 500; margin: 0 4px 4px 0; }
+    .project-links a { font-weight: 600; font-size: 0.9rem; color: var(--primary); text-decoration: none; margin-right: 16px; }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* CONTACT */
+    .contact-item { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .contact-icon { width: 46px; height: 46px; border-radius: 10px; background: #eff6ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .form-control { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+
+    footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 22px 0; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-md fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">ABDUL<span>REHMAN</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: HERO (text on the left, profile circle on the right) -->
+  <header id="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-7">
+          <div class="eyebrow">Web Developer</div>
+          <h1>Hi, I'm <span>Abdul Rehman</span>.<br>I build responsive websites.</h1>
+          <p class="lead mb-4">I work with HTML, CSS, Bootstrap, jQuery and JavaScript to create clean, easy-to-use websites.</p>
+          <a href="#projects" class="btn btn-primary-custom me-2">View My Work</a>
+          <a href="#contact" class="btn btn-outline-custom">Get In Touch</a>
+        </div>
+        <div class="col-md-5">
+          <!-- Put your initials here (e.g. AK) -->
+          <div class="avatar">AR</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 2: ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label">About</div>
+      <h2 class="section-title">A bit about me</h2>
+      <div class="row g-5">
+
+        <!-- Left: bio and quick facts -->
+        <div class="col-md-6">
+          <!-- Replace with your own words -->
+          <p>I'm a web developer from Karachi, Pakistan. I enjoy turning ideas into working websites and I like learning how things work behind the scenes.</p>
+          <p>So far I've built three projects: two websites with HTML, CSS, Bootstrap and JavaScript, plus a Python desktop app made with AI assistance. I'm focused on writing clean code and making pages that look good on any screen.</p>
+          <div class="row g-3 mt-2">
+            <div class="col-6"><div class="info-box"><h3>3</h3><p>Projects</p></div></div>
+            <div class="col-6"><div class="info-box"><h3>5</h3><p>Technologies</p></div></div>
+          </div>
+        </div>
+
+        <!-- Right: skill bars (edit the width values to match your level) -->
+        <div class="col-md-6">
+          <h5 class="mb-4">Skills</h5>
+          <div class="skill-row"><span>HTML</span><span>90%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 90%"></div></div>
+          <div class="skill-row"><span>CSS</span><span>85%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+          <div class="skill-row"><span>Bootstrap</span><span>85%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+          <div class="skill-row"><span>JavaScript</span><span>75%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 75%"></div></div>
+          <div class="skill-row"><span>jQuery</span><span>80%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 80%"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PROJECTS -->
+  <!-- Each card = screenshot, title, description, tags, and one "View Project" button to GitHub. -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">My projects</h2>
+      <div class="row g-4">
+
+        <!-- Project 1: To-do list app -->
+        <div class="col-md-4">
+          <div class="project-card">
+            <div class="project-img"><img src="images/todo-app.png" alt="To-do list app screenshot"></div>
+            <div class="project-body">
+              <h5>To-Do List App</h5>
+              <p>A simple task manager where you can add and delete tasks. Tasks are saved in the browser, so they are still there after a refresh.</p>
+              <div class="mb-3"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">localStorage</span></div>
+              <a href="https://github.com/abulrehman2604e-del/To-Do-App" target="_blank" class="btn btn-primary-custom btn-sm">View Project</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Bakerz Bite website -->
+        <div class="col-md-4">
+          <div class="project-card">
+            <div class="project-img"><img src="images/bakerz-bite.jpg" alt="Bakerz Bite website banner"></div>
+            <div class="project-body">
+              <h5>Bakerz Bite Website</h5>
+              <p>A multi-section bakery website with a product showcase, image sliders and a responsive layout. Comes with a project report, user guide and developer guide.</p>
+              <div class="mb-3"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span></div>
+              <a href="https://github.com/abulrehman2604e-del/Bakerz-Bite" target="_blank" class="btn btn-primary-custom btn-sm">View Project</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Hafiz Canteen (Python app, made with AI assistance) -->
+        <div class="col-md-4">
+          <div class="project-card">
+            <div class="project-img"><img src="app.png.jpg" alt="Hafiz Canteen app screenshot"></div>
+            <div class="project-body">
+              <h5>Hafiz Canteen App</h5>
+              <p>A Python desktop app for a canteen menu. Menu items and prices are loaded from a <code>menu.json</code> file. Built with AI assistance (vibe-coded).</p>
+              <div class="mb-3"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">JSON</span><span class="tag">AI-assisted</span></div>
+              <a href="https://github.com/abulrehman2604e-del/POS-App" target="_blank" class="btn btn-primary-custom btn-sm">View Project</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's get in touch</h2>
+      <div class="row g-5">
+
+        <!-- Left: contact details -->
+        <div class="col-md-5">
+          <p>Have a question or want to work together? Send me a message and I'll get back to you.</p>
+          <div class="contact-item"><div class="contact-icon">&#9993;</div><div><a href="mailto:abulrehman2604e@aptechsite.net" style="color:inherit;text-decoration:none;">abulrehman2604e@aptechsite.net</a></div></div>
+          <div class="contact-item"><div class="contact-icon">&#9906;</div><div>Karachi, Pakistan</div></div>
+          <div class="contact-item"><div class="contact-icon">&#128279;</div><div><a href="https://github.com/abulrehman2604e-del" target="_blank" style="color:inherit;text-decoration:none;">github.com/abulrehman2604e-del</a></div></div>
+        </div>
+
+        <!-- Right: form (jQuery below checks the fields) -->
+        <div class="col-md-7">
+          <input type="text" id="name" class="form-control mb-3" placeholder="Your name">
+          <input type="text" id="email" class="form-control mb-3" placeholder="Your email">
+          <textarea id="message" class="form-control mb-3" rows="5" placeholder="Your message"></textarea>
+          <button id="sendBtn" class="btn btn-primary-custom">Send Message</button>
+          <p id="result" class="mt-3 mb-0"></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; <span id="year"></span> Abdul Rehman. All rights reserved.</footer>
+
+  <!-- jQuery and Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+
+      // Show the current year in the footer
+      $("#year").text(new Date().getFullYear());
+
+      // When Send is clicked, check that the form is filled in properly
+      $("#sendBtn").click(function () {
+        var name = $("#name").val().trim();
+        var email = $("#email").val().trim();
+        var message = $("#message").val().trim();
+
+        if (name === "" || email === "" || message === "" || email.indexOf("@") === -1) {
+          $("#result").text("Please fill in all fields with a valid email.").css("color", "#dc2626");
+        } else {
+          $("#result").text("Thanks, " + name + "! Your message was sent.").css("color", "#16a34a");
+          $("#name, #email, #message").val("");
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>
